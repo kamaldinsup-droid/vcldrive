@@ -17,11 +17,12 @@ non-Windows machine (for example to run the pure-logic tests) never fails.
 from __future__ import annotations
 
 import time
+from typing import Any
 
 from .exceptions import BackendUnavailableError
 
 
-def _win32():  # type: ignore[no-untyped-def]
+def _win32() -> tuple[Any, Any]:
     """Import and return the (win32api, win32con) pair, or raise a clear error."""
     try:
         import win32api

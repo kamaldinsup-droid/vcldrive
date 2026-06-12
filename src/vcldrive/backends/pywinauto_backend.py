@@ -9,12 +9,13 @@ the rest of vcldrive stays importable without it.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import Any
 
 from ..exceptions import BackendUnavailableError, FormNotFoundError
 from ..geometry import Rect
 
 
-def _desktop_factory():  # type: ignore[no-untyped-def]
+def _desktop_factory() -> Any:
     """Return pywinauto's ``Desktop`` class, or raise a clear error."""
     try:
         from pywinauto import Desktop
@@ -33,7 +34,7 @@ class PywinautoControl:
         wrapper: A pywinauto control wrapper.
     """
 
-    def __init__(self, wrapper: object) -> None:
+    def __init__(self, wrapper: Any) -> None:
         self._wrapper = wrapper
 
     def class_name(self) -> str:
@@ -75,12 +76,12 @@ class PywinautoControl:
         except Exception:
             return False
 
-    def capture_image(self):  # type: ignore[no-untyped-def]
+    def capture_image(self) -> Any:
         """Return a PIL image of the control (pywinauto ``capture_as_image``)."""
         return self._wrapper.capture_as_image()
 
     @property
-    def wrapper(self) -> object:
+    def wrapper(self) -> Any:
         """Return the underlying pywinauto wrapper for backend-specific calls."""
         return self._wrapper
 

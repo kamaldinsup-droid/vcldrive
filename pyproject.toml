@@ -60,3 +60,10 @@ testpaths = ["tests"]
 [tool.mypy]
 python_version = "3.10"
 strict = true
+
+# The win32 backend talks to pywin32 / pywinauto, which ship no type stubs.
+# Strictness is kept for vcldrive's pure-logic core; only the third-party FFI
+# imports are exempt from the missing-stubs error.
+[[tool.mypy.overrides]]
+module = ["win32api", "win32con", "pywinauto", "pywinauto.*"]
+ignore_missing_imports = true
