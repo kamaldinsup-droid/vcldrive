@@ -4,6 +4,7 @@
 relative control order, with write-and-read-back verification.**
 
 [![CI](https://github.com/kamaldinsup-droid/vcldrive/actions/workflows/ci.yml/badge.svg)](https://github.com/kamaldinsup-droid/vcldrive/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/vcldrive)](https://pypi.org/project/vcldrive/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
