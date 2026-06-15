@@ -132,6 +132,11 @@ pip install "vcldrive[dev]"
 pytest
 ```
 
+Every push runs the suite on Windows **and** Linux across Python 3.10–3.12,
+plus a strict-`mypy` type check — all green:
+
+![CI: 15 tests pass on Windows + Linux across Python 3.10–3.12, with strict mypy](docs/screenshots/ci-success.png)
+
 ## Compatibility
 
 - **Python:** 3.10+
